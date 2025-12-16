@@ -1,0 +1,36 @@
+CREATE TABLE ModuleEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    sortOrder INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE LessonEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    moduleId TEXT NOT NULL,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    isCompleted INTEGER NOT NULL DEFAULT 0,
+    sortOrder INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (moduleId) REFERENCES ModuleEntity(id)
+);
+
+INSERT OR IGNORE INTO ModuleEntity(id, title, description, sortOrder)
+VALUES ('m1', 'مقدمة في الذكاء الاصطناعي', 'تعلم الأساسيات ببساطة', 1);
+
+INSERT OR IGNORE INTO LessonEntity(id, moduleId, title, content, sortOrder)
+VALUES
+('l1', 'm1', 'ما هو الذكاء الاصطناعي؟', 'الذكاء الاصطناعي هو قدرة الآلة على محاكاة العقل البشري...', 1),
+('l2', 'm1', 'الفرق بين AI و البرمجة العادية', 'في البرمجة العادية نكتب القواعد، في AI الآلة تتعلم القواعد...', 2);
+
+getAllModules:
+SELECT * FROM ModuleEntity ORDER BY sortOrder ASC;
+
+getLessonsByModule:
+SELECT * FROM LessonEntity WHERE moduleId = ? ORDER BY sortOrder ASC;
+
+getLessonById:
+SELECT * FROM LessonEntity WHERE id = ?;
+
+updateLessonCompletion:
+UPDATE LessonEntity SET isCompleted = ? WHERE id = ?;
